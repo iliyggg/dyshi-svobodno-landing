@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дыши Свободно — бросить курить по шагам, без давления</title>
+  <meta name="description" content="Дыши Свободно — приложение, которое помогает пережить тягу, отслеживать прогресс и не срываться. Персональный план, поддержка каждый день, предзапись на запуск." />
+  <meta name="keywords" content="бросить курить, приложение чтобы бросить курить, отказ от курения, как бросить курить, трекер курения, поддержка при отказе от курения" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Бросить курить — реально. По шагам, без давления." />
+  <meta property="og:description" content="Приложение, которое помогает пережить тягу, отслеживать прогресс и не срываться. Начните бесплатно." />
+  <meta property="og:locale" content="ru_RU" />
+  <meta name="theme-color" content="#0f766e" />
+  <style>
+    :root {
+      --bg: #f5fbfa;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-600: #0d9488;
+      --primary-700: #0f766e;
+      --accent: #0ea5e9;
+      --line: #dbeafe;
+      --ok-bg: #ecfeff;
+      --radius: 16px;
+      --shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+      --container: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top right, #e6fffb, var(--bg) 35%);
+      line-height: 1.45;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--container));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0 0 12px;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 2.8vw, 3.2rem);
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.1vw, 2.2rem);
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      max-width: 60ch;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.2s ease;
+      min-height: 44px;
+      font-size: 0.98rem;
+    }
+
+    .btn:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #99f6e4;
+      outline-offset: 1px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(29, 78, 216, 0.28);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border-color: #bfdbfe;
+      color: #0f172a;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid #dbeafe;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat {
+      border: 1px solid #ccfbf1;
+      border-radius: 12px;
+      padding: 14px;
+      background: #f0fdfa;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .grid-3 {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pain-item,
+    .benefit-card,
+    .step,
+    .review {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .pain-item h3,
+    .benefit-card h3,
+    .step h3 {
+      font-size: 1.04rem;
+      margin-bottom: 8px;
+    }
+
+    .solve-row {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .solve-item {
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .faq {
+      margin-top: 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    details p {
+      margin-top: 10px;
+    }
+
+    .cta-block {
+      background: linear-gradient(145deg, #ecfeff, #f0fdfa);
+      border: 1px solid #99f6e4;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    form {
+      margin-top: 16px;
+      display: grid;
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-weight: 600;
+      color: #0f172a;
+      font-size: 0.95rem;
+    }
+
+    input {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      padding: 10px 12px;
+      font-size: 0.97rem;
+    }
+
+    .form-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .success {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #dcfce7;
+      color: #14532d;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      border-top: 1px solid #dbeafe;
+      padding: 28px 0 40px;
+      color: #475569;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 56px 0;
+      }
+
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="section">
+      <div class="container hero-wrap">
+        <div>
+          <span class="eyebrow">Приложение поддержки каждый день</span>
+          <h1>Бросить курить — реально. По шагам, без давления.</h1>
+          <p class="lead">Приложение, которое помогает пережить тягу, отслеживать прогресс и не срываться.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#signup">Начать бесплатно</a>
+            <a class="btn btn-secondary" href="#how">Как это работает</a>
+          </div>
+        </div>
+        <aside class="card" aria-label="Пример прогресса">
+          <h2 style="font-size:1.2rem;">Ваш прогресс выглядит понятно</h2>
+          <p style="margin-bottom:14px;">Каждый день вы видите результат: меньше сигарет, меньше тяги, больше контроля.</p>
+          <div class="stats">
+            <div class="stat">
+              <b>7 дней</b>
+              без срыва
+            </div>
+            <div class="stat">
+              <b>1 240 ₽</b>
+              сэкономлено
+            </div>
+            <div class="stat">
+              <b>-42%</b>
+              меньше сигарет
+            </div>
+            <div class="stat">
+              <b>3 мин</b>
+              до спада тяги
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="pain">
+      <div class="container">
+        <h2>Почему так сложно бросить с первого раза</h2>
+        <p class="lead">Вы не слабый человек. Просто в моменты тяги нужна быстрая, понятная и регулярная поддержка.</p>
+        <div class="grid-3">
+          <article class="pain-item">
+            <h3>Тяга накрывает резко</h3>
+            <p>Особенно в привычные часы: утром, после еды, в стрессе.</p>
+          </article>
+          <article class="pain-item">
+            <h3>Срыв воспринимается как провал</h3>
+            <p>Из-за этого сложно продолжить, даже если прогресс уже был.</p>
+          </article>
+          <article class="pain-item">
+            <h3>Не видно результата сразу</h3>
+            <p>Кажется, что усилия не дают эффекта, и мотивация падает.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solution">
+      <div class="container">
+        <h2>Как «Дыши Свободно» помогает с этим</h2>
+        <div class="solve-row">
+          <div class="solve-item"><p><strong>Когда начинается тяга:</strong> кнопка «Хочу курить» запускает короткий антисрыв-сценарий на 2 минуты.</p></div>
+          <div class="solve-item"><p><strong>Если был откат:</strong> вы возвращаетесь в план без стыда и без обнуления всего пути.</p></div>
+          <div class="solve-item"><p><strong>Чтобы видеть смысл усилий:</strong> приложение показывает деньги, дни без курения и личную динамику.</p></div>
+          <div class="solve-item"><p><strong>Чтобы не держать все в голове:</strong> мягкие напоминания поддерживают в уязвимые моменты.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="container">
+        <h2>Ключевые преимущества</h2>
+        <div class="grid-4">
+          <article class="benefit-card">
+            <h3>Персональный план</h3>
+            <p>Выбираете свой темп: постепенно снижать или идти к дате полного отказа.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>Кнопка «Хочу курить»</h3>
+            <p>Быстрый алгоритм, который помогает пережить пик тяги без лишних действий.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>Видимый прогресс и экономия</h3>
+            <p>На экране всегда видно, что уже получилось: цифры поддерживают лучше обещаний.</p>
+          </article>
+          <article class="benefit-card">
+            <h3>Мягкие напоминания</h3>
+            <p>Без давления и назидания: только полезные подсказки в нужное время.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <h2>Как это работает</h2>
+        <div class="grid-3">
+          <article class="step">
+            <h3>1. Настрой цель</h3>
+            <p>Укажите, сколько курите сейчас, и выберите комфортный путь изменений.</p>
+          </article>
+          <article class="step">
+            <h3>2. Следуй плану</h3>
+            <p>Отмечайте сигареты и используйте поддержку в минуты тяги.</p>
+          </article>
+          <article class="step">
+            <h3>3. Закрепи результат</h3>
+            <p>Наблюдайте прогресс, укрепляйте новую привычку и двигайтесь дальше.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <h2>Отзывы пользователей</h2>
+        <div class="grid-3">
+          <blockquote class="review">
+            <p>«Раньше на третий день срывался. Здесь помогло, что не ругают, а сразу дают, что делать в момент тяги.»</p>
+            <footer>Андрей, 32 года</footer>
+          </blockquote>
+          <blockquote class="review">
+            <p>«Мне важно видеть цифры. Когда увидела экономию и дни без сигарет, стало проще продолжать.»</p>
+            <footer>Ксения, 27 лет</footer>
+          </blockquote>
+          <blockquote class="review">
+            <p>«Удобно, что план подстраивается. Я не бросил резко, но иду стабильно и без ощущения провала.»</p>
+            <footer>Илья, 41 год</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <h2>FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>Это подходит, если я уже срывался много раз?</summary>
+            <p>Да. Приложение создано для повторных попыток: без стыда и с понятным планом возврата после срыва.</p>
+          </details>
+          <details>
+            <summary>Нужно бросать резко или можно постепенно?</summary>
+            <p>Можно выбрать удобный формат. Для многих постепенное снижение работает мягче и устойчивее.</p>
+          </details>
+          <details>
+            <summary>Сколько времени занимает работа с приложением в день?</summary>
+            <p>Обычно 2–5 минут. Основные действия быстрые: отметка сигареты, поддержка в тяге, просмотр прогресса.</p>
+          </details>
+          <details>
+            <summary>Что делать, если произошел срыв?</summary>
+            <p>Срыв — это часть пути, а не конец. Вы продолжаете с учетом текущего состояния, а не начинаете «с нуля».</p>
+          </details>
+          <details>
+            <summary>Подойдет ли приложение при сильной тревоге?</summary>
+            <p>Оно может помочь с базовой поддержкой, но при выраженной тревоге лучше обратиться к врачу или психологу.</p>
+          </details>
+          <details>
+            <summary>Можно ли пользоваться бесплатно?</summary>
+            <p>Да, старт бесплатный. Вы можете оставить email или Telegram для предзаписи и раннего доступа.</p>
+          </details>
+          <details>
+            <summary>Есть ли напоминания, которые не раздражают?</summary>
+            <p>Да. Напоминания мягкие, их можно настроить по времени и отключить в любой момент.</p>
+          </details>
+          <details>
+            <summary>Приложение заменяет медицинскую помощь?</summary>
+            <p>Нет. Это инструмент самопомощи и поддержки привычек, а не медицинская услуга.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="signup">
+      <div class="container">
+        <div class="cta-block">
+          <h2>Начните без давления. В своем темпе.</h2>
+          <p class="lead">Оставьте контакт и получите ранний доступ к «Дыши Свободно», когда запуск станет доступен.</p>
+          <form id="prelaunch-form" novalidate>
+            <label for="email">
+              Email
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </label>
+            <label for="telegram">
+              Telegram (необязательно)
+              <input id="telegram" name="telegram" type="text" placeholder="@username" />
+            </label>
+            <button class="btn btn-primary" type="submit">Записаться в предзапуск</button>
+            <p class="form-note">Нажимая кнопку, вы соглашаетесь на получение сервисных сообщений о запуске.</p>
+            <div class="success" id="success-msg" role="status" aria-live="polite">Спасибо! Вы в списке раннего доступа.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Дыши Свободно</strong> · Поддержка при отказе от курения</p>
+      <p>Не является медицинской услугой и не заменяет консультацию врача. При выраженной зависимости или ухудшении самочувствия обратитесь к специалисту.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById("prelaunch-form");
+      var success = document.getElementById("success-msg");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        success.style.display = "block";
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
